@@ -1,0 +1,27 @@
+CODE SEGMENT
+PORTA EQU 00H   ;Address of Port A
+Config EQU 06H  ;Address of Config
+ORG 100H
+MOV DX, Config
+MOV AL, 10000000B
+OUT DX, AL
+START:
+MOV AL, 00000000B
+MOV DX, PORTA
+OUT DX, AL
+
+MOV CX, 0ffh
+loopy1:
+loop loopy1
+
+MOV AL, 11111111B
+MOV DX, PORTA
+OUT DX, AL
+
+MOV CX, 0ffh
+loopy2:
+loop loopy2
+
+JMP START
+CODE ENDS
+END
